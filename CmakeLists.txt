@@ -1,0 +1,13 @@
+cmake_minimum_required(VERSION 3.23)
+
+project(slog VERSION 1.0 LANGUAGES CXX)
+
+add_library(slog INTERFACE)
+
+target_include_directories(slog
+   INTERFACE ${PROJECT_SOURCE_DIR}/slog
+)
+
+add_executable(app main.cpp)
+
+target_link_libraries(app PRIVATE slog)
